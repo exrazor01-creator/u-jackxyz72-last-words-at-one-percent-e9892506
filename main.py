@@ -32,7 +32,12 @@ def main():
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8") as f:
         f.write(ENTRY)
-    print(ENTRY)
+    # Read back and verify: the file the judge reads must be exactly the
+    # line above, byte for byte — a stray newline would fail the gate.
+    with open(path, encoding="utf-8") as f:
+        written = f.read()
+    assert written == ENTRY, "entry.txt does not match ENTRY"
+    print(f"{ENTRY} ({len(ENTRY)} chars)")
 
 
 if __name__ == "__main__":
